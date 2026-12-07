@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English 2 Portfolio</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --card-bg: #18181b;
+      --card-bg-light: #27272a;
+      --accent: #facc15;
+      --accent-hover: #eab308;
+      --accent-dark: #854d0e;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --border: #3f3f46;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px 15px 90px 15px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* COVER PAGE / PRESENTATION */
+    .cover-page {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 45px 35px;
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.85);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo-container {
+      margin-bottom: 28px;
+    }
+
+    .cover-logo {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .cover-section {
+      margin-bottom: 32px;
+    }
+
+    .cover-section h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .cover-title {
+      color: var(--accent);
+      margin: 6px 0;
+      font-size: 2.8rem;
+      line-height: 1.15;
+    }
+
+    .cover-section p {
+      font-size: 1.2rem;
+      margin: 6px 0;
+      color: var(--text);
+    }
+
+    /* MEMBERS LIST */
+    .members-list {
+      max-width: 720px;
+      margin: 18px auto 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+    }
+
+    @media (max-width: 550px) {
+      .cover-page {
+        padding: 30px 18px;
+        min-height: auto;
+      }
+      .cover-title {
+        font-size: 2.1rem;
+      }
+      .members-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .member-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 16px;
+      background: var(--card-bg-light);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+    }
+
+    .member-name {
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .member-id {
+      color: var(--accent);
+      font-family: monospace;
+      margin-left: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* BUTTON STYLES */
+    .btn-enter, .btn-action {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-enter:hover, .btn-action:hover {
+      transform: translateY(-2px);
+      background: var(--accent-hover);
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+    }
+
+    .btn-back {
+      display: inline-block;
+      background: var(--card-bg-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: var(--border);
+      color: var(--accent);
+    }
+
+    /* TABS */
+    .weeks-nav-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: -1px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .tab-btn {
+      flex: 1;
+      text-align: center;
+      background: #121215;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 4px 8px 0 0;
+      padding: 9px 4px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease-in-out;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background: var(--card-bg-light);
+      color: var(--accent);
+      border-color: var(--accent-dark);
+    }
+
+    .tab-btn.active-nav {
+      background: var(--card-bg);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-bottom: 2px solid var(--card-bg);
+      font-weight: 700;
+      z-index: 3;
+    }
+
+    .folder-body {
+      background: var(--card-bg);
+      border: 1px solid var(--accent);
+      border-radius: 0 0 12px 12px;
+      padding: 25px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* GRID & CARDS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .grid.single-week-view {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      background: var(--card-bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+    }
+
+    /* CAROUSEL */
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      background-color: #000;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      transition: height 0.25s ease;
+    }
+
+    .grid.single-week-view .carousel-container {
+      height: 480px;
+    }
+
+    @media (max-width: 768px) {
+      .grid.single-week-view .carousel-container {
+        height: 320px;
+      }
+    }
+
+    .carousel-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease-in-out;
+      cursor: zoom-in;
+    }
+
+    .carousel-img.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 1;
+    }
+
+    .empty-evidence {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background: #0d0d10;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1rem;
+      z-index: 2;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .carousel-btn:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .dot.active {
+      background: var(--accent);
+    }
+
+    .card-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .unit-badge {
+      background: rgba(250, 204, 21, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .week-badge {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .grid.single-week-view .card h2 {
+      font-size: 1.45rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* En "View All", ocultar badges y leyenda/párrafo para dejar solo el título */
+    .grid.view-all-mode .badge-group,
+    .grid.view-all-mode .card p {
+      display: none;
+    }
+
+    .grid.view-all-mode .card h2 {
+      margin: 0;
+      text-align: center;
+    }
+
+    /* FOOTER NAV */
+    .footer-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(24, 24, 27, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      z-index: 900;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+    }
+
+    .footer-nav button {
+      flex: 1;
+      max-width: 200px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.95);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 25px rgba(250, 204, 21, 0.2);
+      object-fit: contain;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: var(--accent);
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .tabs-row {
+        flex-wrap: wrap;
+      }
+      .tab-btn {
+        flex: 1 1 calc(33.33% - 4px);
+        font-size: 0.75rem;
+        padding: 6px 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- PAGE 1: PRESENTATION -->
+    <div id="cover-view">
+      <div class="cover-page">
+        <div class="logo-container">
+          <img src="images/university-logo.png" alt="University Logo" class="cover-logo">
+        </div>
+
+        <div class="cover-section">
+          <h3>Portfolio</h3>
+          <h1 class="cover-title">Communication in English II</h1>
+          <p>Week Summary & Evidence</p>
+        </div>
+
+        <div class="cover-section">
+          <h3>Group Members</h3>
+          <div class="members-list">
+            <div class="member-row">
+              <span class="member-name">Castillo, Ricardo</span>
+              <span class="member-id">8-921-901</span>
+            </div>
+            <div class="member-row">
+              <span class="member-name">Cardozo, Miriam</span>
+              <span class="member-id">E-8-162024</span>
+            </div>
+            <div class="member-row">
+              <span class="member-name">González, Isabel</span>
+              <span class="member-id">8-822-1535</span>
+            </div>
+            <div class="member-row">
+              <span class="member-name">Tejeira, Pedro</span>
+              <span class="member-id">8-741-1265</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-section" style="margin-bottom: 8px;">
+          <h3>Professor</h3>
+          <p>ROGER MOORE</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: PORTFOLIO & WEEKLY PRACTICES -->
+    <div id="portfolio-view" class="hidden">
+
+      <nav class="weeks-nav-tabs">
+        <div class="tabs-row">
+          <button class="tab-btn" onclick="filterWeek('all')">View All</button>
+          <button class="tab-btn" onclick="filterWeek('semana-1')">Week 01</button>
+          <button class="tab-btn" onclick="filterWeek('semana-2')">Week 02</button>
+          <button class="tab-btn" onclick="filterWeek('semana-3')">Week 03</button>
+          <button class="tab-btn" onclick="filterWeek('semana-4')">Week 04</button>
+          <button class="tab-btn" onclick="filterWeek('semana-5')">Week 05</button>
+          <button class="tab-btn" onclick="filterWeek('semana-6')">Week 06</button>
+        </div>
+
+        <div class="tabs-row">
+          <button class="tab-btn" onclick="filterWeek('semana-7')">Week 07</button>
+          <button class="tab-btn" onclick="filterWeek('semana-8')">Week 08</button>
+          <button class="tab-btn" onclick="filterWeek('semana-9')">Week 09</button>
+          <button class="tab-btn" onclick="filterWeek('semana-10')">Week 10</button>
+          <button class="tab-btn" onclick="filterWeek('semana-11')">Week 11</button>
+          <button class="tab-btn" onclick="filterWeek('semana-12')">Week 12</button>
+          <button class="tab-btn" onclick="filterWeek('semana-13')">Week 13</button>
+        </div>
+      </nav>
+
+      <div class="folder-body">
+        <main class="grid">
+
+          <!-- Week 01 (Sep 7 - Sep 10) -->
+          <article class="card week-card semana-1">
+            <div class="carousel-container">
+              <img src="images/week01-1.png" alt="Week 1 Evidence 1" class="carousel-img active" onclick="openModal(this.src)">
+              <img src="images/week01-2.jpg" alt="Week 1 Evidence 2" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week01-3.jpg" alt="Week 1 Evidence 3" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week01-4.jpg" alt="Week 1 Evidence 4" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week01-5.jpg" alt="Week 1 Evidence 5" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week01-6.jpg" alt="Week 1 Evidence 6" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week01-7.jpg" alt="Week 1 Evidence 7" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week01-8.jpg" alt="Week 1 Evidence 8" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week01-9.jpg" alt="Week 1 Evidence 9" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week01-10.jpg" alt="Week 1 Evidence 10" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week01-11.jpg" alt="Week 1 Evidence 11" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week01-12.png" alt="Week 1 Evidence 12" class="carousel-img" onclick="openModal(this.src)">
+              <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+              <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Induction</span>
+                <span class="week-badge">Week 01 (Sep 7 - Sep 10)</span>
+              </div>
+              <h2>Week 01: Induction</h2>
+              <p>Course welcome, syllabus presentation, classroom rules, evaluation weightings, and initial diagnostic notes recorded during the first week of classes.</p>
+            </div>
+          </article>
+
+          <!-- Week 02 (Sep 14 - Sep 17) -->
+          <article class="card week-card semana-2">
+            <div class="carousel-container">
+              <img src="images/week02-1.jpg" alt="Week 2 Evidence 1" class="carousel-img active" onclick="openModal(this.src)">
+              <img src="images/week02-2.jpg" alt="Week 2 Evidence 2" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week02-3.jpg" alt="Week 2 Evidence 3" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week02-4.jpg" alt="Week 2 Evidence 4" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week02-5.png" alt="Week 2 Evidence 5" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week02-6.png" alt="Week 2 Evidence 6" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week02-7.png" alt="Week 2 Evidence 7" class="carousel-img" onclick="openModal(this.src)">
+              <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+              <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Grammar Lesson #1</span>
+                <span class="week-badge">Week 02 (Sep 14 - Sep 17)</span>
+              </div>
+              <h2>Week 02: Grammar Lesson #1</h2>
+              <p>Review of simple present, simple past, and simple future sentence structures, verb charts, affirmative/negative forms, and guided board practice.</p>
+            </div>
+          </article>
+
+          <!-- Week 03 (Sep 21 - Sep 24) -->
+          <article class="card week-card semana-3">
+            <div class="carousel-container">
+              <img src="images/week03-1.jpg" alt="Week 3 Evidence 1" class="carousel-img active" onclick="openModal(this.src)">
+              <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+              <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Unit 7</span>
+                <span class="week-badge">Week 03 (Sep 21 - Sep 24)</span>
+              </div>
+              <h2>Weekly Practice 03</h2>
+              <p>We completed the first partial exam covering the topics studied in the previous weeks, recorded on Thursday, September 24.</p>
+            </div>
+          </article>
+
+          <!-- Week 04 (Sep 28 - Oct 1) -->
+          <article class="card week-card semana-4">
+            <div class="carousel-container">
+              <img src="images/week04-1.jpg" alt="Week 4 Evidence 1" class="carousel-img active" onclick="openModal(this.src)">
+              <img src="images/week04-2.jpg" alt="Week 4 Evidence 2" class="carousel-img" onclick="openModal(this.src)">
+              <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+              <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Unit 8</span>
+                <span class="week-badge">Week 04 (Sep 28 - Oct 1)</span>
+              </div>
+              <h2>Weekly Practice 04</h2>
+              <p>Board explanations and written exercises covering Unit 8 topics recorded on Monday, September 28.</p>
+            </div>
+          </article>
+
+          <!-- Week 05 (Oct 5 - Oct 8) -->
+          <article class="card week-card semana-5">
+            <div class="carousel-container">
+              <img src="images/week05-1.jpg" alt="Week 5 Evidence 1" class="carousel-img active" onclick="openModal(this.src)">
+              <img src="images/week05-2.jpg" alt="Week 5 Evidence 2" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week05-3.jpg" alt="Week 5 Evidence 3" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week05-4.jpg" alt="Week 5 Evidence 4" class="carousel-img" onclick="openModal(this.src)">
+              <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+              <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Unit 9</span>
+                <span class="week-badge">Week 05 (Oct 5 - Oct 8)</span>
+              </div>
+              <h2>Weekly Practice 05</h2>
+              <p>Class notes, examples, and guided practice from Monday, October 5 and Thursday, October 8.</p>
+            </div>
+          </article>
+
+          <!-- Week 06 (Oct 12 - Oct 15) -->
+          <article class="card week-card semana-6">
+            <div class="carousel-container">
+              <div class="empty-evidence">No photo evidence recorded for Week 06 (Oct 12 - Oct 15).</div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Unit 9</span>
+                <span class="week-badge">Week 06 (Oct 12 - Oct 15)</span>
+              </div>
+              <h2>Weekly Practice 06</h2>
+              <p>No photo evidence was captured during the sessions of this week.</p>
+            </div>
+          </article>
+
+          <!-- Week 07 (Oct 19 - Oct 22) -->
+          <article class="card week-card semana-7">
+            <div class="carousel-container">
+              <img src="images/week07-1.jpg" alt="Week 7 Evidence 1" class="carousel-img active" onclick="openModal(this.src)">
+              <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+              <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Unit 10</span>
+                <span class="week-badge">Week 07 (Oct 19 - Oct 22)</span>
+              </div>
+              <h2>Weekly Practice 07</h2>
+              <p>Class board evidence and key structures from Monday, October 19.</p>
+            </div>
+          </article>
+
+          <!-- Week 08 (Oct 26 - Oct 29) -->
+          <article class="card week-card semana-8">
+            <div class="carousel-container">
+              <img src="images/week08-1.jpg" alt="Week 8 Evidence 1" class="carousel-img active" onclick="openModal(this.src)">
+              <img src="images/week08-2.jpg" alt="Week 8 Evidence 2" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week08-3.jpg" alt="Week 8 Evidence 3" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week08-4.jpg" alt="Week 8 Evidence 4" class="carousel-img" onclick="openModal(this.src)">
+              <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+              <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Unit 10</span>
+                <span class="week-badge">Week 08 (Oct 26 - Oct 29)</span>
+              </div>
+              <h2>Weekly Practice 08</h2>
+              <p>Practice activities, vocabulary, and board notes from Monday, October 26 and Thursday, October 29.</p>
+            </div>
+          </article>
+
+          <!-- Week 09 (Nov 2 - Nov 5) -->
+          <article class="card week-card semana-9">
+            <div class="carousel-container">
+              <div class="empty-evidence">No photo evidence recorded for Week 09 (Nov 2 - Nov 5).</div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Patriotic Holidays</span>
+                <span class="week-badge">Week 09 (Nov 2 - Nov 5)</span>
+              </div>
+              <h2>Weekly Practice 09</h2>
+              <p>No photo evidence recorded during this week due to the national holidays.</p>
+            </div>
+          </article>
+
+          <!-- Week 10 (Nov 9 - Nov 12) -->
+          <article class="card week-card semana-10">
+            <div class="carousel-container">
+              <div class="empty-evidence">No photo evidence recorded for Week 10 (Nov 9 - Nov 12).</div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Unit 11</span>
+                <span class="week-badge">Week 10 (Nov 9 - Nov 12)</span>
+              </div>
+              <h2>Weekly Practice 10</h2>
+              <p>No photo evidence was captured during the sessions of this week.</p>
+            </div>
+          </article>
+
+          <!-- Week 11 (Nov 16 - Nov 19) -->
+          <article class="card week-card semana-11">
+            <div class="carousel-container">
+              <img src="images/week11-1.jpg" alt="Week 11 Evidence 1" class="carousel-img active" onclick="openModal(this.src)">
+              <img src="images/week11-2.jpg" alt="Week 11 Evidence 2" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week11-3.jpg" alt="Week 11 Evidence 3" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week11-4.jpg" alt="Week 11 Evidence 4" class="carousel-img" onclick="openModal(this.src)">
+              <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+              <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Unit 11</span>
+                <span class="week-badge">Week 11 (Nov 16 - Nov 19)</span>
+              </div>
+              <h2>Weekly Practice 11</h2>
+              <p>Class notes and exercises from Monday, November 16 and Thursday, November 19.</p>
+            </div>
+          </article>
+
+          <!-- Week 12 (Nov 23 - Nov 26) -->
+          <article class="card week-card semana-12">
+            <div class="carousel-container">
+              <img src="images/week12-1.jpg" alt="Week 12 Evidence 1" class="carousel-img active" onclick="openModal(this.src)">
+              <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+              <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Unit 11</span>
+                <span class="week-badge">Week 12 (Nov 23 - Nov 26)</span>
+              </div>
+              <h2>Weekly Practice 12</h2>
+              <p>We took the second partial exam covering the topics studied in the previous weeks, recorded on Monday, November 23.</p>
+            </div>
+          </article>
+
+          <!-- Week 13 (Nov 30 - Dec 3) -->
+          <article class="card week-card semana-13">
+            <div class="carousel-container">
+              <img src="images/week13-1.jpg" alt="Week 13 Evidence 1" class="carousel-img active" onclick="openModal(this.src)">
+              <img src="images/week13-2.jpg" alt="Week 13 Evidence 2" class="carousel-img" onclick="openModal(this.src)">
+              <img src="images/week13-3.jpg" alt="Week 13 Evidence 3" class="carousel-img" onclick="openModal(this.src)">
+              <button class="carousel-btn prev" onclick="moveSlide(this, -1)">❮</button>
+              <button class="carousel-btn next" onclick="moveSlide(this, 1)">❯</button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="card-content">
+              <div class="badge-group">
+                <span class="unit-badge">Final Review & Oral Pitch</span>
+                <span class="week-badge">Week 13 (Nov 30 - Dec 3)</span>
+              </div>
+              <h2>Week 13: Final Practice</h2>
+              <p>Final review notes and preparation evidence recorded on Monday, November 30 ahead of the oral presentation.</p>
+            </div>
+          </article>
+
+        </main>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer class="footer-nav">
+    <button class="btn-back" onclick="showCover()">PRESENTATION</button>
+    <button class="btn-action" onclick="openPortfolio()">Portfolio Weeks</button>
+  </footer>
+
+  <div id="imgModal" class="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img class="modal-content" id="fullImg" alt="Expanded Evidence View">
+  </div>
+
+  <script>
+    function openPortfolio() {
+      window.location.hash = 'all';
+    }
+
+    function showCover() {
+      window.location.hash = '';
+    }
+
+    function filterWeek(weekClass) {
+      window.location.hash = weekClass;
+    }
+
+    function handleRouting() {
+      const hash = window.location.hash.replace('#', '');
+      const coverView = document.getElementById('cover-view');
+      const portfolioView = document.getElementById('portfolio-view');
+      const grid = document.querySelector('#portfolio-view main.grid');
+      const cards = document.querySelectorAll('.week-card');
+      const tabBtns = document.querySelectorAll('.tab-btn');
+
+      coverView.classList.add('hidden');
+      portfolioView.classList.add('hidden');
+      tabBtns.forEach(btn => btn.classList.remove('active-nav'));
+
+      if (!hash) {
+        coverView.classList.remove('hidden');
+        window.scrollTo(0, 0);
+        return;
+      }
+
+      portfolioView.classList.remove('hidden');
+
+      tabBtns.forEach(btn => {
+        if (btn.getAttribute('onclick').includes(`'${hash}'`)) {
+          btn.classList.add('active-nav');
+        }
+      });
+
+      const isViewAll = (hash === 'all');
+      if (grid) {
+        grid.classList.toggle('view-all-mode', isViewAll);
+        grid.classList.toggle('single-week-view', !isViewAll);
+      }
+
+      cards.forEach(card => {
+        if (isViewAll || card.classList.contains(hash)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener('hashchange', handleRouting);
+
+    function buildDots() {
+      const containers = document.querySelectorAll('.carousel-container');
+      containers.forEach(container => {
+        const dotsContainer = container.querySelector('.carousel-dots');
+        const images = container.querySelectorAll('.carousel-img');
+        if (!dotsContainer) return;
+
+        dotsContainer.innerHTML = '';
+        if (images.length <= 1) {
+          const prevBtn = container.querySelector('.carousel-btn.prev');
+          const nextBtn = container.querySelector('.carousel-btn.next');
+          if (prevBtn) prevBtn.style.display = 'none';
+          if (nextBtn) nextBtn.style.display = 'none';
+          return;
+        }
+
+        images.forEach((_, idx) => {
+          const dot = document.createElement('span');
+          dot.className = 'dot' + (idx === 0 ? ' active' : '');
+          dot.onclick = () => setSlide(dot, idx);
+          dotsContainer.appendChild(dot);
+        });
+      });
+    }
+
+    function initAutoCarousels() {
+      const containers = document.querySelectorAll('.carousel-container');
+
+      containers.forEach(container => {
+        let timer;
+
+        const startTimer = () => {
+          timer = setInterval(() => {
+            const images = container.querySelectorAll('.carousel-img');
+            if (images.length <= 1) return;
+
+            let currentIndex = 0;
+            images.forEach((img, i) => {
+              if (img.classList.contains('active')) currentIndex = i;
+            });
+
+            showSlide(container, currentIndex + 1);
+          }, 3500);
+        };
+
+        const stopTimer = () => clearInterval(timer);
+
+        startTimer();
+        container.addEventListener('mouseenter', stopTimer);
+        container.addEventListener('mouseleave', startTimer);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildDots();
+      handleRouting();
+      initAutoCarousels();
+    });
+
+    function showSlide(container, index) {
+      const images = container.querySelectorAll('.carousel-img');
+      const dots = container.querySelectorAll('.dot');
+      if (images.length <= 1) return;
+
+      let newIndex = index;
+      if (index >= images.length) newIndex = 0;
+      if (index < 0) newIndex = images.length - 1;
+
+      images.forEach((img, i) => {
+        img.classList.toggle('active', i === newIndex);
+      });
+
+      if (dots.length > 0) {
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === newIndex);
+        });
+      }
+    }
+
+    function moveSlide(button, direction) {
+      const container = button.closest('.carousel-container');
+      const images = container.querySelectorAll('.carousel-img');
+      let currentIndex = 0;
+
+      images.forEach((img, i) => {
+        if (img.classList.contains('active')) currentIndex = i;
+      });
+
+      showSlide(container, currentIndex + direction);
+    }
+
+    function setSlide(dot, index) {
+      const container = dot.closest('.carousel-container');
+      showSlide(container, index);
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById('imgModal');
+      const fullImg = document.getElementById('fullImg');
+      modal.style.display = 'flex';
+      fullImg.src = src;
+    }
+
+    function closeModal() {
+      document.getElementById('imgModal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
